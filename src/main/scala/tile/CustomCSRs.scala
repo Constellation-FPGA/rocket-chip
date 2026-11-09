@@ -42,6 +42,13 @@ class CustomCSRs(implicit p: Parameters) extends CoreBundle {
   protected def htInvalCSRId = 0xc4
   protected def htInvalCSR: Option[CustomCSR] = None
 
+  /* FIXME: The current ID for the htSize CSR is in the user-accessible space.
+   * NCW would prefer user-mode only be able to read the CSR and
+   * supervisor-mode and up be the ones that write to it. However, the amount
+   * of software built on top of this ID right now makes this a time-consuming
+   * and discouraging option.
+   * Ideally, this would end up in the 0xcc0 - 0xccf range for user reading,
+   * which is a "copy"/"view" of something in the 0x5c0 - 0x5ff range. */
   protected def htSizeCSRId = 0xc5
   protected def htSizeCSR: Option[CustomCSR] = None
 
