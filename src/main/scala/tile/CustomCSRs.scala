@@ -62,6 +62,7 @@ class CustomCSRs(implicit p: Parameters) extends CoreBundle {
   def suppressCorruptOnGrantData = getOrElse(chickenCSR, _.value(9), false.B)
 
   def htBase = getOrElse(htBaseCSR, _.value, "h0".U(xLen.W))
+  /** The maximum number of handles that will be in the handle table at once. */
   def htSize = getOrElse(htSizeCSR, _.value, "h0".U(xLen.W))
   def htDump = getOrElse(htDumpCSR, _.value, "h0".U(xLen.W))
   // FIXME: The Handle invalidation CSR should be Handle.HANDLE_ID_BITS wide.
