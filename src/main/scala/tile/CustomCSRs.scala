@@ -39,9 +39,6 @@ class CustomCSRs(implicit p: Parameters) extends CoreBundle {
   protected def htDumpCSRId = 0xc3
   protected def htDumpCSR: Option[CustomCSR] = None
 
-  protected def htInvalCSRId = 0xc4
-  protected def htInvalCSR: Option[CustomCSR] = None
-
   /* FIXME: The current ID for the htSize CSR is in the user-accessible space.
    * NCW would prefer user-mode only be able to read the CSR and
    * supervisor-mode and up be the ones that write to it. However, the amount
@@ -56,7 +53,7 @@ class CustomCSRs(implicit p: Parameters) extends CoreBundle {
   protected def l2TLBAccessCSR: Option[CustomCSR] = None
 
   // If you override this, you'll want to concatenate super.decls
-  def decls: Seq[CustomCSR] = bpmCSR.toSeq ++ chickenCSR ++ htBaseCSR ++ htSizeCSR ++ htDumpCSR ++ htInvalCSR ++ l2TLBAccessCSR
+  def decls: Seq[CustomCSR] = bpmCSR.toSeq ++ chickenCSR ++ htBaseCSR ++ htSizeCSR ++ htDumpCSR ++ l2TLBAccessCSR
 
   val csrs = Vec(decls.size, new CustomCSRIO)
 
@@ -72,8 +69,6 @@ class CustomCSRs(implicit p: Parameters) extends CoreBundle {
   /** The maximum number of handles that will be in the handle table at once. */
   def htSize = getOrElse(htSizeCSR, _.value, "h0".U(xLen.W))
   def htDump = getOrElse(htDumpCSR, _.value, "h0".U(xLen.W))
-  // FIXME: The Handle invalidation CSR should be Handle.HANDLE_ID_BITS wide.
-  def htInval = getOrElse(htInvalCSR, _.value, "h0".U(xLen.W))
   def l2TLBAccess = getOrElse(l2TLBAccessCSR, _.value, "h0".U(xLen.W))
 
   protected def getByIdOrElse[T](id: Int, f: CustomCSRIO => T, alt: T): T = {
